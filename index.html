@@ -4,102 +4,149 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>PharmaVerse</title>
+<title>PharmaVerse - Pharmacy Learning</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;font-family:Arial;background:#f1f5f9;color:#172554}
-header{background:#075985;color:white;padding:25px 16px;text-align:center}
+body{margin:0;font-family:Arial,sans-serif;background:#f1f5f9;color:#172033}
+header{background:linear-gradient(135deg,#073b70,#087e8b);color:white;text-align:center;padding:28px 15px}
 header h1{margin:0;font-size:30px}
-header p{margin-bottom:0}
-main{max-width:650px;margin:25px auto;padding:15px}
-.card{background:white;padding:22px;border-radius:16px;margin-bottom:18px;box-shadow:0 3px 14px #0001}
-h2{color:#0369a1}
-select,button{width:100%;padding:13px;border-radius:9px;border:1px solid #cbd5e1;font-size:16px;margin-top:10px}
-button{background:#0284c7;color:white;border:0;font-weight:bold;cursor:pointer}
-.option{background:#e0f2fe;color:#075985;text-align:left}
-.option:disabled{opacity:1}
-#result{font-weight:bold;font-size:20px}
-footer{text-align:center;padding:20px;color:#64748b}
+header p{margin:8px 0 0}
+.container{max-width:650px;margin:22px auto;padding:0 14px}
+.card{background:white;padding:22px;border-radius:16px;margin-bottom:16px;box-shadow:0 3px 14px #00000010}
+h2{margin-top:0;color:#075985}
+select,button{width:100%;padding:14px;border-radius:9px;font-size:16px;margin-top:12px}
+select{border:1px solid #cbd5e1;background:white}
+button{border:0;background:#087e8b;color:white;font-weight:bold;cursor:pointer}
+button:disabled{opacity:.6}
+.option{background:#eaf2f8;color:#123;border:1px solid #d5e2ec;text-align:left}
+.option.correct{background:#dcfce7;border:2px solid #16a34a;color:#166534}
+.option.wrong{background:#fee2e2;border:2px solid #dc2626;color:#991b1b}
+#feedback{font-weight:bold;margin-top:14px}
+#quiz,#result{display:none}
+#progress{color:#64748b;font-size:14px}
+.score{font-size:35px;color:#087e8b;font-weight:bold;text-align:center}
+footer{text-align:center;padding:20px;color:#64748b;font-size:13px}
 </style>
 </head>
 <body>
 <header>
 <h1>💊 PharmaVerse</h1>
-<p>Your Pharmacy Learning Platform</p>
+<p>Learn • Practice • Grow</p>
 </header>
-<main>
-<div class="card">
-<h2>Welcome Students!</h2>
-<p>Learn Pharmacy with interactive MCQ quizzes.</p>
+
+<div class="container">
+<div class="card" id="home">
+<h2>Welcome, Pharmacy Students! 👋</h2>
+<p>Test your pharmacy knowledge with MCQ quizzes.</p>
+<label>Select Subject</label>
 <select id="subject">
 <option value="all">All Subjects</option>
 <option value="pharma">Pharmacology</option>
 <option value="pharmaceutics">Pharmaceutics</option>
 <option value="chemistry">Pharmaceutical Chemistry</option>
 </select>
-<button onclick="startQuiz()">Start Quiz</button>
+<button onclick="startQuiz()">Start Quiz 🚀</button>
 </div>
-<div class="card" id="quiz" style="display:none">
+
+<div class="card" id="quiz">
 <p id="progress"></p>
-<h3 id="question"></h3>
+<h2 id="question"></h2>
 <div id="options"></div>
 <p id="feedback"></p>
-<button id="next" onclick="nextQuestion()" style="display:none">Next Question</button>
+<button id="next" onclick="nextQuestion()" style="display:none">Next Question →</button>
 </div>
-<div class="card" id="result" style="display:none">
-<h2>Quiz Completed! 🎉</h2>
-<p id="score"></p>
-<button onclick="startQuiz()">Try Again</button>
+
+<div class="card" id="result">
+<h2 style="text-align:center">Quiz Completed! 🎉</h2>
+<p class="score" id="score"></p>
+<p id="message" style="text-align:center"></p>
+<button onclick="startQuiz()">Try Again 🔄</button>
+<button onclick="goHome()" style="background:#334155">Home</button>
 </div>
-</main>
+</div>
+
 <footer>© 2026 PharmaVerse | Learn • Practice • Grow</footer>
+
 <script>
 const questions=[
-{c:"pharma",q:"Which drug is used as an analgesic?",o:["Paracetamol","Omeprazole","Cetirizine","Metformin"],a:0},
-{c:"pharma",q:"Which receptor does Salbutamol mainly stimulate?",o:["Alpha-1","Beta-2","Beta-1","Muscarinic"],a:1},
-{c:"pharmaceutics",q:"Which dosage form is intended for rectal administration?",o:["Tablet","Suppository","Syrup","Ointment"],a:1},
-{c:"pharmaceutics",q:"Which test measures tablet breaking strength?",o:["Friability","Hardness","Disintegration","Dissolution"],a:1},
-{c:"chemistry",q:"What is the chemical name of Vitamin C?",o:["Ascorbic acid","Folic acid","Citric acid","Lactic acid"],a:0},
-{c:"chemistry",q:"Which functional group is present in alcohols?",o:["-COOH","-CHO","-OH","-NH2"],a:2}
+{ s:"pharma",q:"Which drug is used as an analgesic?",o:["Paracetamol","Omeprazole","Cetirizine","Metformin"],a:0},
+{ s:"pharma",q:"Which receptor does Salbutamol mainly stimulate?",o:["Alpha-1","Beta-2","Beta-1","Muscarinic"],a:1},
+{ s:"pharma",q:"Which drug is used in hypertension?",o:["Amlodipine","Paracetamol","Cetirizine","Omeprazole"],a:0},
+{ s:"pharma",q:"Which drug is an antihistamine?",o:["Cetirizine","Metformin","Aspirin","Atropine"],a:0},
+{ s:"pharmaceutics",q:"Which dosage form is intended for rectal administration?",o:["Tablet","Suppository","Syrup","Ointment"],a:1},
+{ s:"pharmaceutics",q:"Which test measures tablet breaking strength?",o:["Friability","Hardness","Disintegration","Dissolution"],a:1},
+{ s:"pharmaceutics",q:"Which apparatus is used for dissolution testing?",o:["USP Apparatus","Soxhlet","Viscometer","pH meter"],a:0},
+{ s:"chemistry",q:"What is the chemical name of Vitamin C?",o:["Ascorbic acid","Folic acid","Citric acid","Lactic acid"],a:0},
+{ s:"chemistry",q:"Which functional group is present in alcohols?",o:["-COOH","-CHO","-OH","-NH2"],a:2},
+{ s:"chemistry",q:"Which instrument is used to measure absorbance?",o:["UV Spectrophotometer","Centrifuge","Microscope","Autoclave"],a:0}
 ];
+
 let list=[],index=0,score=0,answered=false;
+
 function startQuiz(){
-let s=document.getElementById("subject").value;
-list=questions.filter(x=>s==="all"||x.c===s);
+const s=document.getElementById("subject").value;
+list=questions.filter(q=>s==="all"||q.s===s);
 index=0;score=0;
+document.getElementById("home").style.display="none";
 document.getElementById("result").style.display="none";
 document.getElementById("quiz").style.display="block";
 showQuestion();
 }
+
 function showQuestion(){
 answered=false;
-let q=list[index];
+const q=list[index];
 document.getElementById("progress").textContent="Question "+(index+1)+" of "+list.length;
 document.getElementById("question").textContent=q.q;
 document.getElementById("feedback").textContent="";
 document.getElementById("next").style.display="none";
-let area=document.getElementById("options");area.innerHTML="";
+const area=document.getElementById("options");
+area.innerHTML="";
 q.o.forEach((v,i)=>{
-let b=document.createElement("button");
-b.textContent=v;b.className="option";
+const b=document.createElement("button");
+b.textContent=v;
+b.className="option";
 b.onclick=()=>answer(i);
 area.appendChild(b);
 });
 }
+
 function answer(i){
-if(answered)return;answered=true;
-let q=list[index];
-if(i===q.a){score++;document.getElementById("feedback").textContent="Correct! ✓";}
-else{document.getElementById("feedback").textContent="Incorrect. Correct answer: "+q.o[q.a];}
-document.querySelectorAll(".option").forEach(b=>b.disabled=true);
+if(answered)return;
+answered=true;
+const q=list[index];
+const buttons=document.querySelectorAll(".option");
+buttons[q.a].classList.add("correct");
+if(i===q.a){
+score++;
+document.getElementById("feedback").textContent="✅ Correct Answer!";
+document.getElementById("feedback").style.color="green";
+}else{
+buttons[i].classList.add("wrong");
+document.getElementById("feedback").textContent="❌ Incorrect! Correct answer: "+q.o[q.a];
+document.getElementById("feedback").style.color="red";
+}
+document.getElementById("next").textContent=index===list.length-1?"See Result":"Next Question →";
 document.getElementById("next").style.display="block";
 }
+
 function nextQuestion(){
 index++;
-if(index<list.length){showQuestion();return;}
+if(index<list.length)showQuestion();
+else showResult();
+}
+
+function showResult(){
 document.getElementById("quiz").style.display="none";
 document.getElementById("result").style.display="block";
-document.getElementById("score").textContent="Your Score: "+score+" / "+list.length;
+document.getElementById("score").textContent=score+" / "+list.length;
+document.getElementById("message").textContent=
+score>=8?"Excellent Work! 🏆":score>=5?"Good Job! Keep Practicing 💪":"Keep Learning! You Can Do It 📚";
+}
+
+function goHome(){
+document.getElementById("result").style.display="none";
+document.getElementById("home").style.display="block";
 }
 </script>
 </body>
