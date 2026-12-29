@@ -111,43 +111,35 @@ area.appendChild(b);
 });
 }
 
+
 function answer(i){
-if(answered)return;
-answered=true;
-const q=list[index];
-const buttons=document.querySelectorAll(".option");
-buttons[q.a].classList.add("correct");
-if(i===q.a){
-score++;
-document.getElementById("feedback").textContent="✅ Correct Answer!";
-document.getElementById("feedback").style.color="green";
-}else{
-buttons[i].classList.add("wrong");
-document.getElementById("feedback").textContent="❌ Incorrect! Correct answer: "+q.o[q.a];
-document.getElementById("feedback").style.color="red";
-}
-document.getElementById("next").textContent=index===list.length-1?"See Result":"Next Question →";
-document.getElementById("next").style.display="block";
-}
+  if(answered) return;
+  answered=true;
 
-function nextQuestion(){
-index++;
-if(index<list.length)showQuestion();
-else showResult();
-}
+  const q=list[index];
+  const buttons=document.querySelectorAll(".option");
 
-function showResult(){
-document.getElementById("quiz").style.display="none";
-document.getElementById("result").style.display="block";
-document.getElementById("score").textContent=score+" / "+list.length;
-document.getElementById("message").textContent=
-score>=8?"Excellent Work! 🏆":score>=5?"Good Job! Keep Practicing 💪":"Keep Learning! You Can Do It 📚";
-}
+  buttons[q.a].style.background="#dcfce7";
+  buttons[q.a].style.border="2px solid #16a34a";
+  buttons[q.a].style.color="#166534";
 
-function goHome(){
-document.getElementById("result").style.display="none";
-document.getElementById("home").style.display="block";
+  if(i===q.a){
+    score++;
+    document.getElementById("feedback").textContent="✅ Correct Answer!";
+    document.getElementById("feedback").style.color="green";
+  }else{
+    buttons[i].style.background="#fee2e2";
+    buttons[i].style.border="2px solid #dc2626";
+    buttons[i].style.color="#991b1b";
+
+    document.getElementById("feedback").textContent="❌ Incorrect! Correct answer: "+q.o[q.a];
+    document.getElementById("feedback").style.color="red";
+  }
+
+  buttons.forEach(b=>b.disabled=true);
+
+  document.getElementById("next").textContent=
+    index===list.length-1?"See Result":"Next Question →";
+
+  document.getElementById("next").style.display="block";
 }
-</script>
-</body>
-</html>
